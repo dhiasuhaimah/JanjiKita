@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link rel="icon" type="image/x-icon" href="/icon/image.png" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6366f1">
+    <title>JanjiKita - Undangan Pernikahan Digital</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary: #f59e0b;
+            --accent: #ec4899;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-500: #6b7280;
+            --gray-700: #374151;
+            --gray-900: #111827;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+            --gradient-warm: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+        
+        [data-theme="dark"] {
+            --primary: #818cf8;
+            --primary-light: #a5b4fc;
+            --primary-dark: #6366f1;
+            --secondary: #fbbf24;
+            --accent: #f472b6;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray-50: #1e293b;
+            --gray-100: #334155;
+            --gray-200: #475569;
+            --gray-300: #64748b;
+            --gray-500: #94a3b8;
+            --gray-700: #cbd5e1;
+            --gray-900: #f1f5f9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Sora', sans-serif;
+            color: var(--gray-900);
+            background: var(--light);
+            transition: background 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+        
+        .font-serif {
+            font-family: 'Instrument Serif', serif;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        [data-theme="dark"] .navbar {
+            background: rgba(15, 23, 42, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .navbar-brand {
+            font-family: 'Instrument Serif', serif;
+            font-weight: 700;
+            font-size: 1.75rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            padding: 0.5rem 1rem !important;
+            border-radius: var(--radius-md);
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link:hover {
+            background: var(--gray-100);
+            color: var(--primary);
+        }
+        
+        [data-theme="dark"] .nav-link {
+            color: var(--gray-300);
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: var(--gradient-primary);
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px 0 rgba(99, 102, 241, 0.4);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+            padding: 0.7rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px 0 rgba(99, 102, 241, 0.3);
+        }
+        
+        /* Auth Container */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            top: -300px;
+            right: -200px;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+        
+        .auth-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            max-width: 480px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+        
+        [data-theme="dark"] .auth-card {
+            background: var(--gray-50);
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .auth-logo {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        
+        .auth-subtitle {
+            color: var(--gray-500);
+            font-size: 1rem;
+        }
+        
+        /* Form Styles */
+        .form-floating {
+            position: relative;
+            margin-bottom: 1.25rem;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            padding: 0.875rem 1.25rem;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        [data-theme="dark"] .form-control,
+        [data-theme="dark"] .form-select {
+            background: var(--gray-100);
+            border-color: var(--gray-300);
+            color: var(--gray-900);
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            outline: none;
+        }
+        
+        .form-floating > .form-control,
+        .form-floating > .form-select {
+            height: calc(3.5rem + 2px);
+            padding: 1.25rem 1rem 0.5rem;
+        }
+        
+        .form-floating > label {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            padding: 1rem;
+            pointer-events: none;
+            border: 1px solid transparent;
+            transform-origin: 0 0;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            color: var(--gray-500);
+        }
+        
+        .form-floating > .form-control:focus ~ label,
+        .form-floating > .form-control:not(:placeholder-shown) ~ label {
+            opacity: 0.7;
+            transform: scale(0.85) translateY(-0.75rem) translateX(0.15rem);
+        }
+        
+        .form-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Alert */
+        .alert {
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            border: none;
+        }
+        
+        .alert-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: var(--radius-xl);
+            background: white;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+        
+        [data-theme="dark"] .card {
+            background: var(--gray-50);
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: var(--gradient-primary);
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 4rem 0;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -400px;
+            right: -200px;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .hero-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+        
+        /* Stats */
+        .stat-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        [data-theme="dark"] .stat-card {
+            background: var(--gray-50);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Premium Badge */
+        .premium-badge {
+            background: var(--gradient-warm);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-block;
+        }
+        
+        .free-badge {
+            background: var(--gray-200);
+            color: var(--gray-700);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-block;
+        }
+        
+        /* Invitation Item */
+        .invitation-item {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 2px solid var(--gray-200);
+            transition: all 0.3s ease;
+        }
+        
+        [data-theme="dark"] .invitation-item {
+            background: var(--gray-50);
+            border-color: var(--gray-300);
+        }
+        
+        .invitation-item:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+            transform: translateX(5px);
+        }
+        
+        /* Section Spacing */
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--gray-900);
+            letter-spacing: -0.02em;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray-500);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Theme Toggle */
+        .theme-toggle {
+            background: var(--gray-100);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .theme-toggle:hover {
+            background: var(--gray-200);
+            transform: scale(1.1);
+        }
+        
+        /* Music Player */
+        .music-player {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .music-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .play-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Invitation Public Page */
+        .invitation-public {
+            min-height: 100vh;
+            background: var(--gradient-primary);
+            position: relative;
+            overflow: hidden;
+            padding: 2rem 0;
+        }
+        
+        .invitation-public::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            top: -400px;
+            right: -200px;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .invitation-content {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            z-index: 2;
+            margin: 2rem auto;
+        }
+        
+        [data-theme="dark"] .invitation-content {
+            background: var(--gray-50);
+        }
+        
+        .couple-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .invitation-subtitle {
+            text-align: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        .wedding-illustration {
+            width: 120px;
+            height: 120px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+        }
+        
+        .wedding-illustration i {
+            font-size: 3rem;
+            color: white;
+        }
+        
+        /* Plan Comparison */
+        .plan-card {
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .plan-card.premium {
+            border-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.2);
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .plan-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .plan-feature i {
+            color: var(--success);
+            margin-right: 0.5rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .auth-card {
+                padding: 2rem;
+            }
+            
+            .invitation-content {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+        }
+        
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Public Invitation View -->
+    <div id="publicInvitationView" style="display: none;">
+        <section class="invitation-public">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 col-xl-6">
+                        <div class="invitation-content fade-in">
+                            <div class="wedding-illustration heartbeat">
+                                <i class="bi bi-heart-fill"></i>
+                            </div>
+                            
+                            <p class="invitation-subtitle" id="publicSubtitle">Pernikahan</p>
+                            <h1 class="couple-title" id="publicCoupleNames"></h1>
+                            
+                            <div class="text-center mb-4">
+                                <p class="lead" id="publicOpeningText"></p>
+                            </div>
+                            
+                            <div class="row g-4 mb-4">
+                                <div class="col-md-6">
+                                    <div class="card p-3 h-100">
+                                        <h5 class="mb-3"><i class="bi bi-heart-fill text-danger me-2"></i>Akad Nikah</h5>
+                                        <p class="mb-1"><strong id="publicAkadDate"></strong></p>
+                                        <p class="mb-1" id="publicAkadTime"></p>
+                                        <p class="text-muted" id="publicAkadLocation"></p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card p-3 h-100">
+                                        <h5 class="mb-3"><i class="bi bi-cup-fill me-2" style="color: var(--primary);"></i>Resepsi</h5>
+                                        <p class="mb-1"><strong id="publicReceptionDate"></strong></p>
+                                        <p class="mb-1" id="publicReceptionTime"></p>
+                                        <p class="text-muted" id="publicReceptionLocation"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="publicMapsSection" class="text-center mb-4" style="display: none;">
+                                <a href="#" id="publicMapsLink" target="_blank" class="btn btn-outline-primary">
+                                    <i class="bi bi-geo-alt-fill me-2"></i>Buka Lokasi di Google Maps
+                                </a>
+                            </div>
+                            
+                            <div id="publicMusicSection" class="music-player" style="display: none;">
+                                <h6 class="mb-3"><i class="bi bi-music-note-beamed me-2"></i>Musik Latar</h6>
+                                <div class="music-controls">
+                                    <button class="play-btn" onclick="togglePublicMusic()">
+                                        <i class="bi bi-play-fill" id="publicMusicIcon"></i>
+                                    </button>
+                                    <span class="text-dark small">Klik untuk memutar musik</span>
+                                </div>
+                                <audio id="publicMusicPlayer" loop>
+                                    <source src="" type="audio/mpeg">
+                                </audio>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <p class="text-muted small">Undangan digital dibuat dengan ❤️ menggunakan JanjiKita</p>
+                                <button class="btn btn-outline-primary btn-sm mt-2" onclick="copyCurrentInvitationLink()">
+                                    <i class="bi bi-link me-1"></i>Salin Link Undangan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Main Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar" style="display: none;">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showSection('home')">JanjiKita</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('home')">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('dashboard')">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('pricing')">Paket</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('profile')">
+                            <i class="bi bi-person-circle"></i> <span id="navUserName"></span>
+                            <span class="premium-badge ms-2" id="navPremiumBadge" style="display: none;">Premium</span>
+                            <span class="free-badge ms-2" id="navFreeBadge" style="display: none;">Free</span>
+                        </a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <button class="theme-toggle" onclick="toggleTheme()">
+                            <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                        </button>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <button class="btn btn-outline-primary" onclick="logout()">Keluar</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <div id="loginSection" class="auth-container">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-5 col-md-8">
+                    <div class="auth-card fade-in">
+                        <div class="auth-header">
+                            <h1 class="auth-logo">JanjiKita</h1>
+                            <p class="auth-subtitle">Undangan Pernikahan Digital Modern dengan AI</p>
+                        </div>
+                        <div id="loginError" class="alert alert-danger" style="display: none;"></div>
+                        <form onsubmit="login(event)">
+                            <div class="form-floating">
+                                <input type="email" class="form-control" id="loginEmail" placeholder="Email" required>
+                                <label for="loginEmail">Email</label>
+                            </div>
+                            <div class="form-floating">
+                                <input type="password" class="form-control" id="loginPassword" placeholder="Password" required>
+                                <label for="loginPassword">Password</label>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">
+                                    Ingat saya
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 mb-3">
+                                Masuk
+                            </button>
+                            <div class="text-center">
+                                <span class="text-muted">Belum punya akun? </span>
+                                <a href="#" onclick="showRegister()" class="text-decoration-none fw-bold" style="color: var(--primary);">Daftar Sekarang</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Section -->
+    <div id="registerSection" class="auth-container" style="display: none;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-5 col-md-8">
+                    <div class="auth-card fade-in">
+                        <div class="auth-header">
+                            <h1 class="auth-logo">Daftar Akun</h1>
+                            <p class="auth-subtitle">Mulai buat undangan digital Anda sekarang</p>
+                        </div>
+                        <div id="registerError" class="alert alert-danger" style="display: none;"></div>
+                        <div id="registerSuccess" class="alert alert-success" style="display: none;"></div>
+                        <form onsubmit="register(event)">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="registerName" placeholder="Nama Lengkap" required>
+                                <label for="registerName">Nama Lengkap</label>
+                            </div>
+                            <div class="form-floating">
+                                <input type="email" class="form-control" id="registerEmail" placeholder="Email" required>
+                                <label for="registerEmail">Email</label>
+                            </div>
+                            <div class="form-floating">
+                                <input type="password" class="form-control" id="registerPassword" placeholder="Password" required minlength="6">
+                                <label for="registerPassword">Password (min. 6 karakter)</label>
+                            </div>
+                            <div class="form-floating">
+                                <input type="password" class="form-control" id="registerConfirmPassword" placeholder="Konfirmasi Password" required>
+                                <label for="registerConfirmPassword">Konfirmasi Password</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 mb-3">
+                                Daftar Sekarang
+                            </button>
+                            <div class="text-center">
+                                <span class="text-muted">Sudah punya akun? </span>
+                                <a href="#" onclick="showLogin()" class="text-decoration-none fw-bold" style="color: var(--primary);">Masuk</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Section -->
+    <div id="homeSection" style="display: none;">
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-12 text-center">
+                        <h1 class="hero-title">Wujudkan Undangan Pernikahan Impian Anda</h1>
+                        <p class="hero-subtitle">Platform undangan digital modern dengan kekuatan AI. Buat undangan yang personal, elegan, dan mudah dibagikan dalam hitungan menit.</p>
+                        <div class="d-flex gap-3 justify-content-center flex-wrap">
+                            <button class="btn btn-primary btn-lg" onclick="showSection('dashboard')">
+                                Buat Undangan <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+                            <button class="btn btn-outline-primary btn-lg" onclick="showSection('pricing')">
+                                Lihat Paket <i class="bi bi-star-fill ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboardSection" style="display: none;">
+        <section class="pt-5 mt-5">
+            <div class="container">
+                <h2 class="section-title">Dashboard</h2>
+                <div id="planLimitWarning" class="alert alert-warning" style="display: none;"></div>
+                
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalInvitations">0</div>
+                            <div class="stat-label">Total Undangan</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalViews">0</div>
+                            <div class="stat-label">Total Views</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalRSVP">0</div>
+                            <div class="stat-label">Total RSVP</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalGuests">0</div>
+                            <div class="stat-label">Total Ucapan</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="fw-bold mb-0">Undangan Saya</h3>
+                    <button class="btn btn-primary" onclick="showCreateModal()" id="createInvitationBtn">
+                        <i class="bi bi-plus-circle me-2"></i>Buat Undangan Baru
+                    </button>
+                </div>
+                <div id="invitationsList"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Profile Section -->
+    <div id="profileSection" style="display: none;">
+        <section class="pt-5 mt-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card p-4">
+                            <h2 class="section-title mb-4">Profil Saya</h2>
+                            <div class="mb-4">
+                                <h4 class="fw-bold mb-3" id="profileName"></h4>
+                                <p class="text-muted mb-2"><i class="bi bi-envelope me-2"></i><span id="profileEmail"></span></p>
+                                <p class="mb-0">
+                                    <span class="premium-badge" id="profilePlan"></span>
+                                    <span class="free-badge" id="profilePlanFree" style="display: none;">Free</span>
+                                </p>
+                            </div>
+                            <hr>
+                            <div class="mt-4">
+                                <h5 class="fw-bold mb-3">Edit Profil</h5>
+                                <div id="profileUpdateMessage" class="alert" style="display: none;"></div>
+                                <form onsubmit="updateProfile(event)">
+                                    <div class="mb-3">
+                                        <label class="form-label">Nama</label>
+                                        <input type="text" class="form-control" id="editName" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="editEmail" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                                </form>
+                            </div>
+                            <hr class="my-4">
+                            <div id="upgradePremiumSection">
+                                <h5 class="fw-bold mb-3">Upgrade ke Premium</h5>
+                                <p class="text-muted mb-3">Dapatkan akses ke semua fitur premium dengan harga terjangkau!</p>
+                                <button class="btn btn-primary" onclick="showSection('pricing')">
+                                    <i class="bi bi-star-fill me-2"></i>Lihat Paket Premium
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Pricing Section -->
+    <div id="pricingSection" style="display: none;">
+        <section class="pt-5 mt-5">
+            <div class="container">
+                <h2 class="section-title">Pilih Paket Terbaik</h2>
+                <p class="section-subtitle">Pilih paket yang sesuai dengan kebutuhan Anda. Upgrade kapan saja.</p>
+                
+                <div class="row g-4 justify-content-center">
+                    <div class="col-lg-5 col-md-6">
+                        <div class="plan-card">
+                            <div class="text-center mb-4">
+                                <h3 class="fw-bold">Free</h3>
+                                <div class="stat-value">Rp 0</div>
+                                <p class="text-muted">Selamanya gratis</p>
+                            </div>
+                            <ul class="list-unstyled mb-4">
+                                <li class="plan-feature"><i class="bi bi-check-circle-fill"></i>Maksimal 2 undangan</li>
+                                <li class="plan-feature"><i class="bi bi-check-circle-fill"></i>Template dasar</li>
+                                <li class="plan-feature"><i class="bi bi-check-circle-fill"></i>Undangan dengan musik</li>
+                                <li class="plan-feature"><i class="bi bi-check-circle-fill"></i>Google Maps integration</li>
+                                <li class="plan-feature"><i class="bi bi-x-circle text-danger"></i><span class="text-muted">Fitur AI Writing</span></li>
+                                <li class="plan-feature"><i class="bi bi-x-circle text-danger"></i><span class="text-muted">Template premium</span></li>
+                                <li class="plan-feature"><i class="bi bi-x-circle text-danger"></i><span class="text-muted">Analytics lengkap</span></li>
+                            </ul>
+                            <button class="btn btn-outline-primary w-100" disabled id="currentFreeBtn">
+                                Paket Saat Ini
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-6">
+                        <div class="plan-card premium">
+                            <div class="text-center mb-4">
+                                <div class="premium-badge mb-3">Rekomendasi</div>
+                                <h3 class="fw-bold">Premium</h3>
+                                <div class="stat-value">Rp 199.000</div>
+                                <p class="text-muted">Satu kali pembayaran</p>
+                            </div>
+                            <ul class="list-unstyled mb-4">
+                                <li class="plan-feature"><i class="bi bi-check-circle-fill"></i>Undangan tanpa batas</li>
+                                <li class="plan-feature"><i class="bi bi-check-circle-fill"></i>Semua template premium</li>
+                                <li class="plan-feature"><i class="bi bi-check-circle-fill"></i>Fitur AI Writing Assistant</li>
+                                <li class="plan-feature"><i class="bi bi-check-circle-fill"></i>Custom domain</li>
+                                <li class="plan-feature"><i class="bi bi-check-circle-fill"></i>Analytics lengkap</li>
+                                <li class="plan-feature"><i class="bi bi-check-circle-fill"></i>Priority support</li>
+                                <li class="plan-feature"><i class="bi bi-check-circle-fill"></i>No watermark</li>
+                            </ul>
+                            <button class="btn btn-primary w-100" onclick="upgradePremium()" id="upgradeBtn">
+                                <i class="bi bi-star-fill me-2"></i>Upgrade ke Premium
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Create Invitation Modal -->
+    <div class="modal fade" id="createInvitationModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Buat Undangan Baru</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form onsubmit="createInvitation(event)" id="createInvitationForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nama Mempelai Pria</label>
+                                <input type="text" class="form-control" id="groomName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Nama Mempelai Wanita</label>
+                                <input type="text" class="form-control" id="brideName" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Teks Pembuka</label>
+                                <textarea class="form-control" id="openingText" rows="3" required>Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.</textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Tanggal Akad</label>
+                                <input type="date" class="form-control" id="akadDate" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Waktu Akad</label>
+                                <input type="time" class="form-control" id="akadTime" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Lokasi Akad</label>
+                                <input type="text" class="form-control" id="akadLocation" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Tanggal Resepsi</label>
+                                <input type="date" class="form-control" id="receptionDate" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Waktu Resepsi</label>
+                                <input type="time" class="form-control" id="receptionTime" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Lokasi Resepsi</label>
+                                <input type="text" class="form-control" id="receptionLocation" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Link Google Maps (Opsional)</label>
+                                <input type="url" class="form-control" id="mapsLink" placeholder="https://maps.google.com/...">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Link Musik (YouTube/Spotify) - Opsional</label>
+                                <input type="url" class="form-control" id="musicUrl" placeholder="https://youtube.com/watch?v=...">
+                                <small class="text-muted">Musik akan diputar otomatis saat undangan dibuka</small>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg" id="createInvitationSubmitBtn">
+                                <i class="bi bi-check-circle me-2"></i>Buat Undangan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Invitation Modal -->
+    <div class="modal fade" id="viewInvitationModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Preview Undangan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="viewInvitationContent">
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-primary" data-bs-dismiss="modal">Tutup</button>
+                    <button class="btn btn-primary" onclick="shareCurrentInvitation()">
+                        <i class="bi bi-share me-2"></i>Bagikan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Link Modal -->
+    <div class="modal fade" id="shareLinkModal" tabindex="-1">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Bagikan Undangan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Link Undangan</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="shareLinkInput" readonly>
+                            <button class="btn btn-outline-primary" type="button" onclick="copyShareLink()">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <strong>Info:</strong> Link ini dapat dibagikan ke siapa saja. Tamu tidak perlu login untuk melihat undangan.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        let currentUser = null;
+        let currentInvitationId = null;
+        let currentTheme = localStorage.getItem('theme') || 'light';
+        let currentInvitationData = null;
+        
+        // Storage Functions
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('users') || '[]');
+        }
+        
+        function saveUsers(users) {
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+        
+        function getCurrentUser() {
+            const userId = sessionStorage.getItem('currentUserId') || localStorage.getItem('currentUserId');
+            if (!userId) return null;
+            
+            const users = getUsers();
+            return users.find(u => u.id === parseInt(userId));
+        }
+        
+        function setSession(user, remember = false) {
+            if (remember) {
+                localStorage.setItem('currentUserId', user.id);
+            } else {
+                sessionStorage.setItem('currentUserId', user.id);
+            }
+        }
+        
+        // Show Error Message
+        function showError(elementId, message) {
+            const el = document.getElementById(elementId);
+            el.textContent = message;
+            el.style.display = 'block';
+            setTimeout(() => {
+                el.style.display = 'none';
+            }, 5000);
+        }
+        
+        function showSuccess(elementId, message) {
+            const el = document.getElementById(elementId);
+            el.className = 'alert alert-success';
+            el.textContent = message;
+            el.style.display = 'block';
+            setTimeout(() => {
+                el.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Auth Functions
+        function login(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const remember = document.getElementById('rememberMe').checked;
+            
+            const users = getUsers();
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                setSession(user, remember);
+                currentUser = user;
+                initApp();
+            } else {
+                showError('loginError', 'Email atau password salah!');
+            }
+        }
+        
+        function register(e) {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showError('registerError', 'Password tidak cocok!');
+                return;
+            }
+            
+            const users = getUsers();
+            if (users.find(u => u.email === email)) {
+                showError('registerError', 'Email sudah terdaftar!');
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now(),
+                name,
+                email,
+                password,
+                plan: 'free',
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            saveUsers(users);
+            
+            showSuccess('registerSuccess', 'Pendaftaran berhasil! Silakan login.');
+            setTimeout(() => showLogin(), 2000);
+        }
+        
+        function logout() {
+            sessionStorage.removeItem('currentUserId');
+            localStorage.removeItem('currentUserId');
+            currentUser = null;
+            location.href = window.location.pathname; // Reload tanpa parameter
+        }
+        
+        function showLogin() {
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('registerSection').style.display = 'none';
+        }
+        
+        function showRegister() {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('registerSection').style.display = 'block';
+        }
+        
+        // Section Navigation
+        function showSection(section) {
+            const sections = ['home', 'dashboard', 'profile', 'pricing', 'publicInvitationView'];
+            sections.forEach(s => {
+                const el = document.getElementById(s + 'Section');
+                if (el) el.style.display = 'none';
+            });
+            
+            const targetSection = document.getElementById(section + 'Section');
+            if (targetSection) {
+                targetSection.style.display = 'block';
+                
+                if (section === 'dashboard') loadDashboard();
+                if (section === 'profile') loadProfile();
+                if (section === 'pricing') loadPricing();
+            }
+        }
+        
+        // Check plan limits
+        function checkPlanLimit() {
+            const user = getCurrentUser();
+            if (!user) return { canCreate: false, message: 'Silakan login terlebih dahulu' };
+            
+            const invitations = JSON.parse(localStorage.getItem('invitations') || '[]')
+                .filter(inv => inv.userId === user.id);
+            
+            if (user.plan === 'free' && invitations.length >= 2) {
+                return {
+                    canCreate: false,
+                    message: 'Akun Free hanya dapat membuat maksimal 2 undangan. Upgrade ke Premium untuk membuat lebih banyak.'
+                };
+            }
+            
+            return { canCreate: true, message: '' };
+        }
+        
+        // Create Invitation
+        function showCreateModal() {
+            const planCheck = checkPlanLimit();
+            if (!planCheck.canCreate) {
+                showError('planLimitWarning', planCheck.message);
+                return;
+            }
+            
+            const modal = new bootstrap.Modal(document.getElementById('createInvitationModal'));
+            modal.show();
+        }
+        
+        function createInvitation(e) {
+            e.preventDefault();
+            
+            const planCheck = checkPlanLimit();
+            if (!planCheck.canCreate) {
+                showError('planLimitWarning', planCheck.message);
+                bootstrap.Modal.getInstance(document.getElementById('createInvitationModal')).hide();
+                return;
+            }
+            
+            const user = getCurrentUser();
+            
+            const invitation = {
+                id: Date.now(),
+                userId: user.id,
+                groomName: document.getElementById('groomName').value,
+                brideName: document.getElementById('brideName').value,
+                openingText: document.getElementById('openingText').value,
+                akadDate: document.getElementById('akadDate').value,
+                akadTime: document.getElementById('akadTime').value,
+                akadLocation: document.getElementById('akadLocation').value,
+                receptionDate: document.getElementById('receptionDate').value,
+                receptionTime: document.getElementById('receptionTime').value,
+                receptionLocation: document.getElementById('receptionLocation').value,
+                mapsLink: document.getElementById('mapsLink').value,
+                musicUrl: document.getElementById('musicUrl').value,
+                views: 0,
+                rsvp: 0,
+                guests: 0,
+                createdAt: new Date().toISOString()
+            };
+            
+            const invitations = JSON.parse(localStorage.getItem('invitations') || '[]');
+            invitations.push(invitation);
+            localStorage.setItem('invitations', JSON.stringify(invitations));
+            
+            bootstrap.Modal.getInstance(document.getElementById('createInvitationModal')).hide();
+            document.getElementById('createInvitationForm').reset();
+            
+            showSuccess('planLimitWarning', 'Undangan berhasil dibuat!');
+            showSection('dashboard');
+        }
+        
+        // Dashboard
+        function loadDashboard() {
+            const user = getCurrentUser();
+            const invitations = JSON.parse(localStorage.getItem('invitations') || '[]')
+                .filter(inv => inv.userId === user.id);
+            
+            document.getElementById('totalInvitations').textContent = invitations.length;
+            
+            let totalViews = 0, totalRSVP = 0, totalGuests = 0;
+            invitations.forEach(inv => {
+                totalViews += inv.views || 0;
+                totalRSVP += inv.rsvp || 0;
+                totalGuests += inv.guests || 0;
+            });
+            
+            document.getElementById('totalViews').textContent = totalViews;
+            document.getElementById('totalRSVP').textContent = totalRSVP;
+            document.getElementById('totalGuests').textContent = totalGuests;
+            
+            const container = document.getElementById('invitationsList');
+            if (invitations.length === 0) {
+                container.innerHTML = '<div class="text-center py-5"><p class="text-muted">Belum ada undangan. Klik tombol "Buat Undangan Baru" untuk memulai!</p></div>';
+            } else {
+                container.innerHTML = invitations.map(inv => `
+                    <div class="invitation-item">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                            <div>
+                                <h5 class="font-serif mb-2">${inv.groomName} & ${inv.brideName}</h5>
+                                <p class="text-muted mb-2 small">
+                                    <i class="bi bi-calendar me-1"></i> ${new Date(inv.akadDate).toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'})}
+                                </p>
+                                <div class="d-flex gap-3 small text-muted">
+                                    <span><i class="bi bi-eye me-1"></i> ${inv.views} views</span>
+                                    <span><i class="bi bi-check2-circle me-1"></i> ${inv.rsvp} RSVP</span>
+                                    <span><i class="bi bi-chat me-1"></i> ${inv.guests} ucapan</span>
+                                    ${inv.musicUrl ? '<span><i class="bi bi-music-note me-1"></i> Dengan Musik</span>' : ''}
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary" onclick="viewInvitation(${inv.id})">
+                                    <i class="bi bi-eye"></i> Lihat
+                                </button>
+                                <button class="btn btn-outline-primary" onclick="showShareModal(${inv.id})">
+                                    <i class="bi bi-share"></i> Bagikan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Update plan warning
+            const planCheck = checkPlanLimit();
+            if (!planCheck.canCreate) {
+                document.getElementById('planLimitWarning').textContent = planCheck.message;
+                document.getElementById('planLimitWarning').style.display = 'block';
+                document.getElementById('createInvitationBtn').classList.add('disabled');
+            } else {
+                document.getElementById('planLimitWarning').style.display = 'none';
+                document.getElementById('createInvitationBtn').classList.remove('disabled');
+            }
+        }
+        
+        function viewInvitation(id) {
+            const invitation = JSON.parse(localStorage.getItem('invitations') || '[]').find(inv => inv.id === id);
+            if (!invitation) return;
+            
+            currentInvitationId = id;
+            currentInvitationData = invitation;
+            
+            let musicHtml = '';
+            if (invitation.musicUrl) {
+                const youtubeId = invitation.musicUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&]+)/);
+                if (youtubeId) {
+                    musicHtml = `
+                        <div class="music-player mt-4">
+                            <h6 class="mb-3"><i class="bi bi-music-note-beamed me-2"></i>Musik Latar</h6>
+                            <div class="music-controls">
+                                <button class="play-btn" onclick="toggleMusic()">
+                                    <i class="bi bi-play-fill" id="musicIcon"></i>
+                                </button>
+                                <span class="text-dark small">Klik untuk memutar musik</span>
+                            </div>
+                            <audio id="musicPlayer" loop>
+                                <source src="${invitation.musicUrl}" type="audio/mpeg">
+                            </audio>
+                        </div>
+                    `;
+                }
+            }
+            
+            const content = `
+                <div class="text-center">
+                    <p class="invitation-subtitle">Pernikahan</p>
+                    <h3 class="couple-title mb-4">${invitation.groomName} & ${invitation.brideName}</h3>
+                    <p class="mb-4">${invitation.openingText}</p>
+                    
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="card p-3">
+                                <h5 class="mb-3"><i class="bi bi-heart-fill text-danger me-2"></i>Akad Nikah</h5>
+                                <p class="mb-1"><strong>${new Date(invitation.akadDate).toLocaleDateString('id-ID', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})}</strong></p>
+                                <p class="mb-1">Pukul ${invitation.akadTime} WIB</p>
+                                <p class="text-muted">${invitation.akadLocation}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card p-3">
+                                <h5 class="mb-3"><i class="bi bi-cup-fill me-2" style="color: var(--primary);"></i>Resepsi</h5>
+                                <p class="mb-1"><strong>${new Date(invitation.receptionDate).toLocaleDateString('id-ID', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})}</strong></p>
+                                <p class="mb-1">Pukul ${invitation.receptionTime} WIB</p>
+                                <p class="text-muted">${invitation.receptionLocation}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    ${invitation.mapsLink ? `
+                        <a href="${invitation.mapsLink}" target="_blank" class="btn btn-outline-primary mb-3">
+                            <i class="bi bi-geo-alt-fill me-2"></i>Buka Google Maps
+                        </a>
+                    ` : ''}
+                    
+                    ${musicHtml}
+                </div>
+            `;
+            
+            document.getElementById('viewInvitationContent').innerHTML = content;
+            const modal = new bootstrap.Modal(document.getElementById('viewInvitationModal'));
+            modal.show();
+        }
+        
+        function toggleMusic() {
+            const player = document.getElementById('musicPlayer');
+            const icon = document.getElementById('musicIcon');
+            
+            if (player.paused) {
+                player.play();
+                icon.className = 'bi bi-pause-fill';
+            } else {
+                player.pause();
+                icon.className = 'bi bi-play-fill';
+            }
+        }
+        
+        function togglePublicMusic() {
+            const player = document.getElementById('publicMusicPlayer');
+            const icon = document.getElementById('publicMusicIcon');
+            
+            if (player.paused) {
+                player.play();
+                icon.className = 'bi bi-pause-fill';
+            } else {
+                player.pause();
+                icon.className = 'bi bi-play-fill';
+            }
+        }
+        
+        // Share functionality - FIXED
+        function generateShareLink(invitationId) {
+            // Buat link yang bisa diakses dari mana saja
+            const currentUrl = window.location.href.split('?')[0]; // Ambil URL tanpa parameter
+            return `${currentUrl}?invitation=${invitationId}`;
+        }
+        
+        function showShareModal(invitationId) {
+            const invitation = JSON.parse(localStorage.getItem('invitations') || '[]').find(inv => inv.id === invitationId);
+            if (!invitation) return;
+            
+            currentInvitationId = invitationId;
+            currentInvitationData = invitation;
+            
+            const shareLink = generateShareLink(invitationId);
+            document.getElementById('shareLinkInput').value = shareLink;
+            
+            const modal = new bootstrap.Modal(document.getElementById('shareLinkModal'));
+            modal.show();
+        }
+        
+        function copyShareLink() {
+            const shareLinkInput = document.getElementById('shareLinkInput');
+            shareLinkInput.select();
+            shareLinkInput.setSelectionRange(0, 99999); // Untuk mobile
+            
+            navigator.clipboard.writeText(shareLinkInput.value).then(() => {
+                const copyBtn = document.querySelector('#shareLinkModal .btn-outline-primary');
+                const originalHTML = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="bi bi-check"></i>';
+                copyBtn.classList.add('btn-success');
+                copyBtn.classList.remove('btn-outline-primary');
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalHTML;
+                    copyBtn.classList.remove('btn-success');
+                    copyBtn.classList.add('btn-outline-primary');
+                }, 2000);
+            });
+        }
+        
+        function shareCurrentInvitation() {
+            if (currentInvitationId) {
+                showShareModal(currentInvitationId);
+            }
+        }
+        
+        function copyCurrentInvitationLink() {
+            if (!currentInvitationData) return;
+            
+            const shareLink = generateShareLink(currentInvitationData.id);
+            navigator.clipboard.writeText(shareLink).then(() => {
+                alert('Link undangan berhasil disalin!');
+            });
+        }
+        
+        function updateInvitation(updatedInvitation) {
+            const invitations = JSON.parse(localStorage.getItem('invitations') || '[]');
+            const index = invitations.findIndex(inv => inv.id === updatedInvitation.id);
+            if (index !== -1) {
+                invitations[index] = updatedInvitation;
+                localStorage.setItem('invitations', JSON.stringify(invitations));
+            }
+        }
+        
+        // Profile
+        function loadProfile() {
+            const user = getCurrentUser();
+            document.getElementById('profileName').textContent = user.name;
+            document.getElementById('profileEmail').textContent = user.email;
+            
+            if (user.plan === 'premium') {
+                document.getElementById('profilePlan').style.display = 'inline-block';
+                document.getElementById('profilePlanFree').style.display = 'none';
+            } else {
+                document.getElementById('profilePlan').style.display = 'none';
+                document.getElementById('profilePlanFree').style.display = 'inline-block';
+            }
+            
+            document.getElementById('editName').value = user.name;
+            document.getElementById('editEmail').value = user.email;
+            
+            document.getElementById('upgradePremiumSection').style.display = user.plan === 'premium' ? 'none' : 'block';
+        }
+        
+        function updateProfile(e) {
+            e.preventDefault();
+            const user = getCurrentUser();
+            const users = getUsers();
+            const userIndex = users.findIndex(u => u.id === user.id);
+            
+            users[userIndex].name = document.getElementById('editName').value;
+            users[userIndex].email = document.getElementById('editEmail').value;
+            
+            saveUsers(users);
+            setSession(users[userIndex], localStorage.getItem('currentUserId') ? true : false);
+            
+            showSuccess('profileUpdateMessage', 'Profil berhasil diperbarui!');
+            loadProfile();
+        }
+        
+        function upgradePremium() {
+            const user = getCurrentUser();
+            const users = getUsers();
+            const userIndex = users.findIndex(u => u.id === user.id);
+            
+            users[userIndex].plan = 'premium';
+            saveUsers(users);
+            setSession(users[userIndex], localStorage.getItem('currentUserId') ? true : false);
+            
+            document.getElementById('navPremiumBadge').style.display = 'inline-block';
+            document.getElementById('navFreeBadge').style.display = 'none';
+            showSuccess('profileUpdateMessage', '🎉 Selamat! Akun Anda telah diupgrade ke Premium!');
+            loadProfile();
+        }
+        
+        function loadPricing() {
+            const user = getCurrentUser();
+            if (user.plan === 'premium') {
+                document.getElementById('upgradeBtn').classList.add('disabled');
+                document.getElementById('upgradeBtn').innerHTML = '<i class="bi bi-star-fill me-2"></i>Sudah Premium';
+                document.getElementById('currentFreeBtn').style.display = 'none';
+            } else {
+                document.getElementById('upgradeBtn').classList.remove('disabled');
+                document.getElementById('upgradeBtn').innerHTML = '<i class="bi bi-star-fill me-2"></i>Upgrade ke Premium';
+                document.getElementById('currentFreeBtn').style.display = 'block';
+            }
+        }
+        
+        // Theme Toggle
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const newTheme = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            document.getElementById('themeIcon').className = newTheme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+        }
+        
+        // Load Public Invitation
+        function loadPublicInvitation(invitationId) {
+            const invitations = JSON.parse(localStorage.getItem('invitations') || '[]');
+            const invitation = invitations.find(inv => inv.id === parseInt(invitationId));
+            
+            if (!invitation) {
+                document.getElementById('loginSection').style.display = 'block';
+                showError('loginError', 'Undangan tidak ditemukan!');
+                return false;
+            }
+            
+            // Update view count
+            invitation.views = (invitation.views || 0) + 1;
+            updateInvitation(invitation);
+            
+            // Show public view
+            document.getElementById('publicInvitationView').style.display = 'block';
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('mainNavbar').style.display = 'none';
+            
+            // Store current invitation data for copying link
+            currentInvitationData = invitation;
+            
+            // Fill invitation data
+            document.getElementById('publicCoupleNames').textContent = `${invitation.groomName} & ${invitation.brideName}`;
+            document.getElementById('publicOpeningText').textContent = invitation.openingText;
+            
+            // Format dates
+            const akadDate = new Date(invitation.akadDate);
+            const receptionDate = new Date(invitation.receptionDate);
+            
+            document.getElementById('publicAkadDate').textContent = akadDate.toLocaleDateString('id-ID', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            document.getElementById('publicAkadTime').textContent = `Pukul ${invitation.akadTime} WIB`;
+            document.getElementById('publicAkadLocation').textContent = invitation.akadLocation;
+            
+            document.getElementById('publicReceptionDate').textContent = receptionDate.toLocaleDateString('id-ID', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            document.getElementById('publicReceptionTime').textContent = `Pukul ${invitation.receptionTime} WIB`;
+            document.getElementById('publicReceptionLocation').textContent = invitation.receptionLocation;
+            
+            // Maps link
+            if (invitation.mapsLink) {
+                document.getElementById('publicMapsSection').style.display = 'block';
+                document.getElementById('publicMapsLink').href = invitation.mapsLink;
+            }
+            
+            // Music
+            if (invitation.musicUrl) {
+                document.getElementById('publicMusicSection').style.display = 'block';
+                const player = document.getElementById('publicMusicPlayer');
+                player.querySelector('source').src = invitation.musicUrl;
+                player.load();
+            }
+            
+            return true;
+        }
+        
+        // Initialize App
+        function initApp() {
+            // Check for invitation parameter in URL FIRST
+            const urlParams = new URLSearchParams(window.location.search);
+            const invitationId = urlParams.get('invitation');
+            
+            if (invitationId) {
+                if (loadPublicInvitation(invitationId)) {
+                    return; // Stop here if showing public invitation
+                }
+            }
+            
+            const user = getCurrentUser();
+            
+            if (!user) {
+                document.getElementById('loginSection').style.display = 'block';
+                document.getElementById('registerSection').style.display = 'none';
+                document.getElementById('mainNavbar').style.display = 'none';
+                return;
+            }
+            
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('registerSection').style.display = 'none';
+            document.getElementById('mainNavbar').style.display = 'block';
+            document.getElementById('navUserName').textContent = user.name;
+            
+            if (user.plan === 'premium') {
+                document.getElementById('navPremiumBadge').style.display = 'inline-block';
+                document.getElementById('navFreeBadge').style.display = 'none';
+            } else {
+                document.getElementById('navPremiumBadge').style.display = 'none';
+                document.getElementById('navFreeBadge').style.display = 'inline-block';
+            }
+            
+            showSection('home');
+            
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            document.getElementById('themeIcon').className = currentTheme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+        }
+        
+        // Set default dates to tomorrow
+        window.onload = function() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tomorrowStr = tomorrow.toISOString().split('T')[0];
+            
+            const dayAfterTomorrow = new Date();
+            dayAfterTomorrow.setDate(dayAfterTomorrow.getDate() + 2);
+            const dayAfterTomorrowStr = dayAfterTomorrow.toISOString().split('T')[0];
+            
+            document.getElementById('akadDate').value = tomorrowStr;
+            document.getElementById('receptionDate').value = dayAfterTomorrowStr;
+            document.getElementById('akadTime').value = '08:00';
+            document.getElementById('receptionTime').value = '10:00';
+            
+            initApp();
+        }
+    </script>
+</body>
+</html>
